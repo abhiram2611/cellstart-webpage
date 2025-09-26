@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CellStart | ChronoNAD+</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #333;
+        background: #f9f9f9;
+        line-height: 1.6;
+        scroll-behavior: smooth;
+      }
+
+      /* Navbar */
+      nav {
+        position: sticky;
+        top: 0;
+        background: #0077aa;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+        color: white;
+        z-index: 1000;
+      }
+      nav img {
+        height: 40px;
+      }
+      nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 20px;
+      }
+      nav ul li {
+        display: inline;
+      }
+      nav ul li a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.3s ease;
+      }
+      nav ul li a:hover {
+        color: #ffdd00;
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+          url("images/Slide 6 Infographic 2.png") center/cover no-repeat;
+        color: white;
+        text-align: center;
+        padding: 100px 20px;
+      }
+      .hero img {
+        height: 80px;
+        margin-bottom: 20px;
+      }
+      .hero h1 {
+        font-size: 2.8rem;
+        margin-bottom: 10px;
+      }
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+      }
+      .hero button {
+        background: #00aaff;
+        border: none;
+        padding: 12px 25px;
+        font-size: 1rem;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+      .hero button:hover {
+        background: #0077aa;
+      }
+
+      /* Section styling */
+      section {
+        padding: 60px 20px;
+        max-width: 1000px;
+        margin: auto;
+      }
+      section h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #0077aa;
+      }
+      .features {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        gap: 20px;
+      }
+      .feature {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        flex: 1 1 280px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+      }
+      .feature:hover {
+        transform: translateY(-5px);
+      }
+      .feature img,
+      .feature svg {
+        height: 60px;
+        margin-bottom: 15px;
+      }
+
+      /* Product highlight */
+      .product-highlight {
+        text-align: center;
+        max-width: 800px;
+        margin: auto;
+      }
+      .product-highlight img {
+        width: 250px;
+        margin-bottom: 15px;
+      }
+
+      /* Extra info sections */
+      .extra-info {
+        display: none;
+        text-align: center;
+      }
+      .extra-info img {
+        max-width: 500px;
+        margin: 20px auto;
+        display: block;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        background: #222;
+        color: #ddd;
+        padding: 20px;
+        font-size: 0.9rem;
+      }
+
+      /* Back to Top Button */
+      #backToTop {
+        display: none;
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #00aaff;
+        color: white;
+        border: none;
+        padding: 12px 18px;
+        border-radius: 50%;
+        font-size: 18px;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        transition: background 0.3s ease;
+      }
+      #backToTop:hover {
+        background: #0077aa;
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        nav ul {
+          flex-direction: column;
+          gap: 10px;
+        }
+        .hero h1 {
+          font-size: 2rem;
+        }
+        .hero p {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav>
+      <img src="image/Slide 4 Logo 1.png" alt="CellStart Logo" />
+      <ul>
+        <li><a href="#top">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#product">Product</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="top">
+      <img src="image/Slide 4 Logo 2.png" alt="ChronoNAD+ Logo" />
+      <h1>CellStart Presents ChronoNAD+</h1>
+      <p>Unlock cellular energy, longevity, and wellness with ChronoNAD+</p>
+      <button id="learnMoreBtn">Learn More</button>
+    </header>
+
+    <!-- Features Section -->
+    <section id="features">
+      <h2>Why Choose ChronoNAD+</h2>
+      <div class="features">
+        <div class="feature" data-target="energy">
+          <!-- SVG Lightning -->
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="60"
+            height="60"
+            fill="#00aaff"
+            class="bi bi-lightning-charge"
+            viewBox="0 0 16 16"
+          >
+            <path
+              d="M11.251.068a.5.5 0 0 1 .227.58L9.677 6.5H13a.5.5 0 0 1 .364.843l-8 8.5a.5.5 0 0 1-.842-.49L6.323 9.5H3a.5.5 0 0 1-.364-.843l8-8.5a.5.5 0 0 1 .615-.09zM4.157 8.5H7a.5.5 0 0 1 .478.647L6.11 13.59l5.732-6.09H9a.5.5 0 0 1-.478-.647L9.89 2.41z"
+            />
+          </svg>
+          <h3>Energy Production</h3>
+          <p>Boost mitochondrial function for energy & vitality.</p>
+        </div>
+        <div class="feature" data-target="dna">
+          <img
+            src="https://wallpaperaccess.com/full/1561089.jpg"
+            alt="DNA Repair"
+          />
+          <h3>DNA Repair</h3>
+          <p>Support cellular repair and healthy aging.</p>
+        </div>
+        <div class="feature" data-target="protection">
+          <img
+            src="https://static.vecteezy.com/system/resources/previews/003/098/719/non_2x/medical-health-protection-shield-with-cross-vector.jpg"
+            alt="Cell Protection"
+          />
+          <h3>Cell Protection</h3>
+          <p>Strengthen cellular defenses against oxidative stress.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Highlight Section -->
+    <section id="product">
+      <div class="product-highlight">
+        <img src="image/Slide 4 Product.png" alt="ChronoNAD+ Bottle" />
+        <h2>Discover ChronoNAD+</h2>
+        <p>
+          ChronoNAD+ is CellStart’s flagship supplement designed to replenish
+          your body’s NAD+ reserves. With consistent use, it helps restore
+          cellular vitality, slow down aging markers, and promote overall
+          wellness. Join thousands who trust CellStart to fuel their health
+          journey.
+        </p>
+      </div>
+    </section>
+
+    <!-- Extra Info Sections -->
+    <section id="energy" class="extra-info">
+      <h2>Energy Production</h2>
+      <p>
+        ChronoNAD+ fuels mitochondria for sustained energy throughout the day.
+      </p>
+      <img src="image/Slide 6 Infographic 2.png" alt="Energy Infographic" />
+    </section>
+
+    <section id="dna" class="extra-info">
+      <h2>DNA Repair</h2>
+      <p>Supports DNA repair mechanisms and promotes cellular regeneration.</p>
+      <img src="image/Slide 8 Infographic 1.gif" alt="DNA Infographic" />
+    </section>
+
+    <section id="protection" class="extra-info">
+      <h2>Cell Protection</h2>
+      <p>
+        Defends against oxidative stress and helps maintain long-term cellular
+        health.
+      </p>
+      <img src="image/Slide 8 Infographic 2.gif" alt="Protection Infographic" />
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      &copy; 2025 CellStart Inc. All rights reserved. | ChronoNAD+
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop">&#8679;</button>
+
+    <script>
+      // Smooth scroll to product section
+      document
+        .getElementById("learnMoreBtn")
+        .addEventListener("click", function () {
+          document
+            .getElementById("product")
+            .scrollIntoView({ behavior: "smooth" });
+        });
+
+      // Back to Top Button functionality
+      const backToTop = document.getElementById("backToTop");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 200) {
+          backToTop.style.display = "block";
+        } else {
+          backToTop.style.display = "none";
+        }
+      });
+
+      backToTop.addEventListener("click", () => {
+        document.getElementById("top").scrollIntoView({ behavior: "smooth" });
+      });
+
+      // Feature click navigation
+      document.querySelectorAll(".feature").forEach((feature) => {
+        feature.addEventListener("click", () => {
+          const targetId = feature.getAttribute("data-target");
+          document.getElementById(targetId).style.display = "block";
+          document
+            .getElementById(targetId)
+            .scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    </script>
+  </body>
+</html>
